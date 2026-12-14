@@ -15,11 +15,15 @@
 
 | پلتفرم | فایل | حجم |
 |---|---|---|
-| اندروید (توصیه‌شده) | PersonalUniversity-1.3.1.apk | ~22 MB |
-| اندروید — PWA سبک | PersonalUniversity-android-pwa-1.3.1.zip | ~28 KB |
-| ویندوز | PersonalUniversity-windows-1.3.1.zip | ~100 KB |
+| اندروید (توصیه‌شده) | [PersonalUniversity-1.3.1.apk](../../releases/download/v1.3.1/PersonalUniversity-1.3.1.apk) | ۲۱ مگابایت |
+| اندروید — PWA سبک | [PersonalUniversity-android-pwa-1.3.1.zip](../../releases/download/v1.3.1/PersonalUniversity-android-pwa-1.3.1.zip) | ۲۸ کیلوبایت |
+| ویندوز | [PersonalUniversity-windows-1.3.1.zip](../../releases/download/v1.3.1/PersonalUniversity-windows-1.3.1.zip) | ۱۰۰ کیلوبایت |
 
-فایل‌ها به‌صورت Release با برچسب `v1.3.1` منتشر می‌شوند (کنار آن‌ها `SHA256SUMS.txt`).
+صحت فایل‌ها: [SHA256SUMS.txt](../../releases/download/v1.3.1/SHA256SUMS.txt)
+
+```
+da329deb11e87bc919f952a26442c4f54e50bda30f458daccb26ddad76397e72  PersonalUniversity-1.3.1.apk
+```
 
 > ویندوز: بستهٔ zip **کد برنامه** است و موتور پایتون را همراه ندارد؛ نصب Python 3.10+ لازم است.
 
