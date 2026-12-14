@@ -1,7 +1,5 @@
 # دانشگاه شخصی — Personal University
 
-[![CI](https://github.com/rauftrade1387-hash/PersonalUniversity-1.3.1/actions/workflows/ci.yml/badge.svg)](https://github.com/rauftrade1387-hash/PersonalUniversity-1.3.1/actions/workflows/ci.yml)
-
 دانشگاه دیجیتال شخصی **آفلاین** با چهار رشته فعال:
 
 | رشته | کشور | تعداد درس |
