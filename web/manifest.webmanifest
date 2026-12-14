@@ -1,0 +1,12 @@
+{
+  "name": "Personal University — دانشگاه شخصی",
+  "short_name": "دانشگاه شخصی",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
+  "dir": "rtl",
+  "lang": "fa",
+  "description": "دانشگاه دیجیتال شخصی با چهار رشته، آفلاین و محلی.",
+  "icons": []
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<title>دانشگاه شخصی — Personal University</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#070a11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/assets/app.css?v=1.3.1">
+</head>
+<body>
+<div class="app">
+  <!-- desktop side rail -->
+  <aside>
+    <div class="brand" style="padding:6px 8px 16px"><div class="logo">PU</div>
+      <div>دانشگاه شخصی<br><span class="sub" style="font-size:10.5px">Personal University</span></div></div>
+    <nav id="nav">
+      <a href="#/" data-r="dash">🏛 داشبورد</a>
+      <a href="#/curriculum" data-r="curriculum">🎓 برنامه آموزشی</a>
+      <a href="#/study" data-r="study">📚 برنامه امروز</a>
+      <a href="#/calendar" data-r="calendar">🗓 تقویم</a>
+      <a href="#/library" data-r="library">📖 کتابخانه</a>
+      <a href="#/class" data-r="class">🎓 کلاس استاد</a>
+      <a href="#/translate" data-r="translate">🌐 ترجمه</a>
+      <a href="#/assignments" data-r="assignments">📋 تکالیف</a>
+      <a href="#/exam" data-r="exam">📝 آزمون‌ها</a>
+      <a href="#/sim" data-r="sim">🧪 شبیه‌سازی</a>
+      <a href="#/oral" data-r="oral">🎤 آزمون شفاهی</a>
+      <a href="#/defence" data-r="defence">🏅 دفاع جامع</a>
+      <a href="#/report" data-r="report">🎯 کارنامه</a>
+      <a href="#/ai" data-r="ai">🤖 هوش مصنوعی</a>
+      <a href="#/settings" data-r="settings">⚙️ تنظیمات</a>
+    </nav>
+    <div class="card tight" style="margin-top:16px;font-size:11.5px;color:var(--ink-3)">
+      <div id="sideOffline"></div>
+      <div style="margin-top:7px">نقاط انگیزشی: <b id="sidePoints">0</b></div>
+    </div>
+  </aside>
+
+  <div>
+    <!-- mobile app bar -->
+    <div class="appbar">
+      <div class="logo">PU</div>
+      <div class="brand">دانشگاه شخصی</div>
+      <div class="spacer"></div>
+      <button class="iconbtn" id="offlineBtn" title="وضعیت آفلاین" onclick="location.hash='#/settings'">☁️</button>
+    </div>
+
+    <main id="view"><div class="empty"><div class="big">🎓</div>در حال بارگذاری…</div></main>
+
+    <!-- mobile bottom navigation -->
+    <nav class="tabbar" id="tabbar">
+      <a href="#/" data-r="dash"><span class="ic">🏛</span>خانه</a>
+      <a href="#/study" data-r="study"><span class="ic">📚</span>امروز</a>
+      <a href="#/library" data-r="library"><span class="ic">📖</span>کتابخانه</a>
+      <a href="#/exam" data-r="exam"><span class="ic">📝</span>آزمون</a>
+      <a href="#/report" data-r="report"><span class="ic">🎯</span>کارنامه</a>
+    </nav>
+  </div>
+</div>
+<script defer src="/assets/app.js?v=1.2.3"></script>
+</body>
+</html>

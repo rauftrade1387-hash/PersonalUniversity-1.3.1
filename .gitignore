@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+store/
+backups/
+audit.log
+android/app/build/
+android/app/src/main/python/
+android/build/
+android/.gradle/
+android/local.properties
+dist/
+*.apk
+*.dSYM
+.DS_Store
