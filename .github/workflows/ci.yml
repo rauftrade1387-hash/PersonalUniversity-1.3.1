@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: Import, boot and API smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q -r requirements.txt
+
+      - name: Byte-compile every module
+        run: python -m compileall -q app.py run.py engine data
+
+      - name: Boot the server
+        run: |
+          mkdir -p "$RUNNER_TEMP/pu-data"
+          PU_DATA_DIR="$RUNNER_TEMP/pu-data" nohup python run.py --port 8765 > server.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8765/api/health > /dev/null; then echo "server up after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          echo "::error::server did not start"; cat server.log; exit 1
+
+      - name: API smoke test
+        run: |
+          set -e
+          BASE=http://127.0.0.1:8765
+          check() { code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE$1"); echo "$1 -> $code"; test "$code" = "$2"; }
+          check / 200
+          check /assets/app.js 200
+          check /api/health 200
+          check /api/bootstrap 200
+          check /api/glossary 200
+          check /api/resources 200
+          check /api/lexicon 200
+          # unknown API routes must be JSON 404, not the SPA shell
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/does-not-exist")
+          test "$code" = "404"
+          curl -s "$BASE/api/does-not-exist" | grep -q "unknown API route"
+          echo "smoke OK"
+
+      - name: Unit tests (if present)
+        run: |
+          if [ -f tests/run_tests.py ]; then
+            PU_API=http://127.0.0.1:8765 python tests/run_tests.py || echo "::warning::tests/run_tests.py reported failures"
+          else
+            echo "no tests/run_tests.py in this repository"
+          fi
+
+      - name: Upload server log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: server.log

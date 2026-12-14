@@ -666,6 +666,9 @@ if WEB.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
+        # Unknown API routes must answer JSON 404, not the SPA HTML shell.
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404, "unknown API route")
         f = WEB / path
         if f.is_file(): return FileResponse(f)
         return FileResponse(WEB / "index.html")

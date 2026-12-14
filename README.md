@@ -1,5 +1,7 @@
 # دانشگاه شخصی — Personal University
 
+[![CI](https://github.com/rauftrade1387-hash/PersonalUniversity-1.3.1/actions/workflows/ci.yml/badge.svg)](https://github.com/rauftrade1387-hash/PersonalUniversity-1.3.1/actions/workflows/ci.yml)
+
 دانشگاه دیجیتال شخصی **آفلاین** با چهار رشته فعال:
 
 | رشته | کشور | تعداد درس |
@@ -61,3 +63,9 @@ python3 tools/build_android.py   # JDK 17 + Android SDK + Gradle
 python3 tools/build_dist.py      # بسته‌های ویندوز و PWA
 python3 tests/run_tests.py       # سرور روی :8710
 ```
+
+## مشارکت و امنیت
+
+- راهنمای مشارکت: [CONTRIBUTING.md](CONTRIBUTING.md)
+- گزارش آسیب‌پذیری: [SECURITY.md](SECURITY.md)
+- تاریخچهٔ نسخه‌ها: [CHANGELOG.md](CHANGELOG.md)
